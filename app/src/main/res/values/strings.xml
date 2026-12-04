@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">MonoSpend</string>
+    <string name="notification_listener_label">MonoSpend Payment &amp; Alert Listener</string>
+    <string name="widget_label">MonoSpend Burn Rate</string>
+</resources>

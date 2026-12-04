@@ -1,0 +1,2 @@
+-keep class com.aarush.monospend.data.** { *; }
+-keep class com.aarush.monospend.parser.** { *; }
