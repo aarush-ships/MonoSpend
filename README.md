@@ -1,8 +1,21 @@
-# MonoSpend
+<p align="center"><img src="docs/logo.svg" width="112" height="112" alt="MonoSpend logo"></p>
 
-[![Android CI](https://github.com/aarush-ships/MonoSpend/actions/workflows/android-build.yml/badge.svg)](https://github.com/aarush-ships/MonoSpend/actions/workflows/android-build.yml)
-![Platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)
-![Language](https://img.shields.io/badge/language-Kotlin-7F52FF?logo=kotlin&logoColor=white)
+<h1 align="center">MonoSpend</h1>
+
+<p align="center"><strong>Track spending from your payment notifications, fully offline. Plus a RAM-only OTP vault and searchable notification history.</strong></p>
+
+<p align="center">
+  <a href="https://github.com/aarush-ships/MonoSpend/actions/workflows/android-build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/aarush-ships/MonoSpend/android-build.yml?branch=main&color=1D4ED8&style=flat-square&label=build"></a>
+  <img alt="Android" src="https://img.shields.io/badge/android-8.0%2B-1D4ED8?style=flat-square">
+  <img alt="Kotlin" src="https://img.shields.io/badge/kotlin-Jetpack%20Compose-1D4ED8?style=flat-square">
+  <a href="#what-it-does"><img alt="No internet permission" src="https://img.shields.io/badge/internet%20permission-none-1D4ED8?style=flat-square"></a>
+  <a href="#what-it-does"><img alt="No SMS permission" src="https://img.shields.io/badge/SMS%20permission-none-1D4ED8?style=flat-square"></a>
+  <a href="https://github.com/aarush-ships/MonoSpend/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/aarush-ships/MonoSpend?color=1D4ED8&style=flat-square"></a>
+</p>
+
+<p align="center"><a href="#interface">Screenshots</a> · <a href="#what-it-does">Features</a> · <a href="#architecture">Architecture</a> · <a href="#building-and-testing">Build</a></p>
+
+---
 
 A 100% offline Android spend tracker, RAM-only OTP vault, and searchable notification archive built in Kotlin, Jetpack Compose, and Room.
 

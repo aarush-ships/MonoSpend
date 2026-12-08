@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="MonoSpend logo">
+  <rect width="512" height="512" rx="112" fill="#000000"/>
+  <path d="M156 112 H356 V400 L323 378 L290 400 L256 378 L222 400 L189 378 L156 400 Z" fill="none" stroke="#FFFFFF" stroke-width="26" stroke-linejoin="round"/>
+  <path d="M206 186 H306 M206 222 H306 M266 186 C300 186 300 258 266 258 H210 L292 326" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
