@@ -10,7 +10,6 @@
   <img alt="Kotlin" src="https://img.shields.io/badge/kotlin-Jetpack%20Compose-1D4ED8?style=flat-square">
   <a href="#what-it-does"><img alt="No internet permission" src="https://img.shields.io/badge/internet%20permission-none-1D4ED8?style=flat-square"></a>
   <a href="#what-it-does"><img alt="No SMS permission" src="https://img.shields.io/badge/SMS%20permission-none-1D4ED8?style=flat-square"></a>
-  <a href="https://github.com/aarush-ships/MonoSpend/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/aarush-ships/MonoSpend?color=1D4ED8&style=flat-square"></a>
 </p>
 
 <p align="center"><a href="#interface">Screenshots</a> · <a href="#what-it-does">Features</a> · <a href="#architecture">Architecture</a> · <a href="#building-and-testing">Build</a></p>
