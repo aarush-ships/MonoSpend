@@ -5,15 +5,20 @@ import com.aarush.monospend.parser.TransactionKind
 import java.security.MessageDigest
 
 /**
- * Triple-signal deduplication engine:
- * 1. Exact 12-digit UPI UTR / Bank Reference match
- * 2. Exact integer paise + direction within +-10 minute window (Bank SMS + UPI push merge -> 2x badge)
- * 3. Opposing DEBIT/CREDIT pair of identical paise within +-10 minutes -> SELF_TRANSFER
- * 4. Content SHA-256 hash uniqueness fallback
+ * Decides whether a parsed notification is new, a duplicate, or half of a self-transfer.
+ *
+ * Checks, in order:
+ * 1. Same UTR / bank reference as a stored transaction -> merge.
+ * 2. Same amount and direction from a different app within 10 minutes -> merge (bank SMS + UPI push).
+ * 3. Opposite direction, same amount, different bank within 10 minutes -> link as a self-transfer.
+ *
+ * Anything else is inserted. Exact re-deliveries of the same notification are dropped at insert
+ * time: [toEntity] sets a content hash, and the transactions table has a unique index on it with
+ * OnConflictStrategy.IGNORE.
  */
 object DeduplicationEngine {
 
-    private const val MERGE_WINDOW_MS = 10L * 60L * 1000L // 10 minutes
+    private const val MERGE_WINDOW_MS = 10L * 60L * 1000L
 
     sealed class Resolution {
         data class InsertNew(val entity: TransactionEntity) : Resolution()
@@ -25,7 +30,6 @@ object DeduplicationEngine {
         parsed: ParsedTransaction,
         dao: TransactionDao
     ): Resolution {
-        // Signal 1: Exact UTR / Reference match
         if (!parsed.utrRef.isNullOrBlank()) {
             val existing = dao.findByUtr(parsed.utrRef)
             if (existing != null) {
@@ -33,17 +37,14 @@ object DeduplicationEngine {
             }
         }
 
-        // Signal 2 & 3: Same exact paise within +-10 minute window
         val windowStart = parsed.timestampMs - MERGE_WINDOW_MS
         val windowEnd = parsed.timestampMs + MERGE_WINDOW_MS
         val nearby = dao.findRecentByAmount(parsed.amountPaise, windowStart, windowEnd)
 
         for (candidate in nearby) {
-            // Same direction from a different channel (e.g., GPay push + HDFC alert) -> merge into 2x
             if (candidate.kind == parsed.kind.name && candidate.sourcePackage != parsed.sourcePackage) {
                 return Resolution.MergeIntoExisting(mergeEntities(candidate, parsed))
             }
-            // Opposing DEBIT <-> CREDIT of identical paise within 10 mins -> Self Transfer
             val isOpposingPair =
                 (candidate.kind == TransactionKind.DEBIT.name && parsed.kind == TransactionKind.CREDIT) ||
                 (candidate.kind == TransactionKind.CREDIT.name && parsed.kind == TransactionKind.DEBIT)
@@ -66,7 +67,7 @@ object DeduplicationEngine {
     }
 
     private fun mergeEntities(existing: TransactionEntity, incoming: ParsedTransaction): TransactionEntity {
-        // Prefer richer merchant name (UPI apps usually have cleaner merchant names than raw bank SMS)
+        // UPI apps usually carry a cleaner merchant name than the raw bank SMS.
         val betterMerchant = when {
             existing.merchantDisplay == "Unknown Merchant" && incoming.merchantDisplay != "Unknown Merchant" -> incoming.merchantDisplay
             incoming.merchantDisplay.length > existing.merchantDisplay.length && existing.category == "Uncategorized" -> incoming.merchantDisplay
