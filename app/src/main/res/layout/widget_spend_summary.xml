@@ -23,7 +23,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
         android:fontFeatureSettings="tnum"
-        android:text="₹0"
+        android:text="0"
         android:textColor="#FFFFFF"
         android:textSize="22sp"
         android:textStyle="bold" />
@@ -34,7 +34,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
         android:fontFeatureSettings="tnum"
-        android:text="Today ₹0, offline"
+        android:text="Today 0, offline"
         android:textColor="#AEAEB2"
         android:textSize="12sp" />
 </LinearLayout>

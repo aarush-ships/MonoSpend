@@ -1,11 +1,11 @@
 <resources>
-    <style name="Theme.MonoSpend" parent="android:Theme.Material.Light.NoActionBar">
+    <style name="Theme.Tally" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
-    <!-- Launch screen: MonoSpend mark on ink. MainActivity swaps to Theme.MonoSpend in onCreate. -->
-    <style name="Theme.MonoSpend.Starting" parent="Theme.MonoSpend">
+    <!-- Launch screen: Tally mark on ink. MainActivity swaps to Theme.Tally in onCreate. -->
+    <style name="Theme.Tally.Starting" parent="Theme.Tally">
         <item name="android:windowBackground">@drawable/splash_background</item>
     </style>
 </resources>

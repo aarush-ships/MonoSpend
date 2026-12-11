@@ -1,20 +1,21 @@
-# MonoSpend — Google Play Store Listing & Policy Compliance Kit
+# Tally — Google Play Store Listing & Policy Compliance Kit
 
 ## 1. Store Listing Copy
 
-- **App Name:** MonoSpend — Offline Spend & Alert Tracker
+- **App Name:** Tally — Offline Spend & Alert Tracker
 - **Short Description (78 chars):**
   `100% offline notification spend tracker, promo mute & local encrypted backups.`
 - **Category:** Finance (or Tools)
 - **Full Description:**
-  MonoSpend is a minimal, 100% offline personal spend tracker and notification organizer built for people who want automatic expense tracking without cloud accounts, ads, loan upsells, or subscriptions.
+  Tally is a minimal, 100% offline personal spend tracker and notification organizer built for people who want automatic expense tracking without cloud accounts, ads, loan upsells, or subscriptions.
 
   **Key Features**
   - **Automatic Spend Logging:** Reads incoming payment and banking app notifications locally on-device to track daily and monthly spend pace—no manual typing required.
-  - **Zero Double-Counting:** Automatically merges duplicate bank + UPI payment alerts into a single `2×` verified entry and excludes self-transfers and credit card bill payments.
-  - **100% Verifiably Offline:** MonoSpend has NO internet permission and NO SMS permissions. Your financial history never leaves your phone.
+  - **Any Currency:** Choose from 40 currencies. Amounts in $, €, £, ¥, ₹ and more are recognised automatically.
+  - **Zero Double-Counting:** Automatically merges duplicate bank and payment-app alerts into a single `2×` verified entry and excludes self-transfers and credit card bill payments.
+  - **100% Verifiably Offline:** Tally has NO internet permission and NO SMS permissions. Your financial history never leaves your phone.
   - **Searchable Alert History & Promo Mute:** Instant full-text search across past non-sensitive notifications plus one-tap mute rules to auto-dismiss promotional spam.
-  - **Password-Encrypted Local Backups:** Export and restore portable `.monospend` backups encrypted on-device with AES-256-GCM, or export clean CSVs anytime.
+  - **Password-Encrypted Local Backups:** Export and restore portable `.tally` backups encrypted on-device with AES-256-GCM, or export clean CSVs anytime.
   - **Clean Manual Mode:** Prefer not to grant notification access? Full manual expense tracking works out of the box.
 
   *Note on Android 15+ OTP Protection:* On Android 15 and newer, the operating system restricts third-party notification listeners from reading OTP notifications for your security. Payment and transaction notifications continue to work normally for spend tracking.
@@ -26,7 +27,7 @@ Reference: [Google Play Data Safety Guide](https://support.google.com/googleplay
 | Play Console Question | Exact Answer | Rationale |
 | :--- | :--- | :--- |
 | Does your app collect or share any of the required user data types? | **No** | `AndroidManifest.xml` omits `INTERNET`; zero analytics/crash SDKs; all Room DB & AES-256-GCM backup operations stay strictly on-device. |
-| Privacy Policy URL | `https://<your-github-username>.github.io/MonoSpend/privacy-policy.html` | Host `docs/privacy-policy.html` via GitHub Pages or Cloudflare Pages (public, active, non-geofenced HTML — never a PDF). |
+| Privacy Policy URL | `https://<your-github-username>.github.io/Tally/privacy-policy.html` | Host `docs/privacy-policy.html` via GitHub Pages or Cloudflare Pages (public, active, non-geofenced HTML — never a PDF). |
 
 ## 3. Permissions & Policy Audit Checklist (Pre-Submission)
 

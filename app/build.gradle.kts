@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.aarush.monospend"
+    namespace = "com.aarush.tally"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.aarush.monospend"
+        applicationId = "com.aarush.tally"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

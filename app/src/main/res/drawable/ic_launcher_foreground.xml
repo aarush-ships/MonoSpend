@@ -3,7 +3,7 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- MonoSpend mark (budget ring + rupee). Source: docs/logo.svg -->
+    <!-- Tally mark (budget ring + tally marks). Source: docs/logo.svg -->
     <path
         android:strokeColor="#29FFFFFF"
         android:strokeWidth="5.79"
@@ -15,8 +15,7 @@
         android:pathData="M54.0,28.79 A25.21,25.21 0 1,1 28.79,54.0" />
     <path
         android:strokeColor="#FFFFFF"
-        android:strokeWidth="4.09"
+        android:strokeWidth="3.75"
         android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M45.14,42.08 H62.86 M45.14,48.89 H62.86 M50.59,42.08 C60.13,42.08 60.13,56.38 50.59,56.38 H46.16 L59.79,67.29" />
+        android:pathData="M45.31,44.12 V63.88 M51.1,44.12 V63.88 M56.9,44.12 V63.88 M62.69,44.12 V63.88 M41.05,60.81 L66.95,47.19" />
 </vector>

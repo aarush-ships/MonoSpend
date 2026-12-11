@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "MonoSpend"
+rootProject.name = "Tally"
 include(":app")

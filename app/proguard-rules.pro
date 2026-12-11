@@ -1,2 +1,2 @@
--keep class com.aarush.monospend.data.** { *; }
--keep class com.aarush.monospend.parser.** { *; }
+-keep class com.aarush.tally.data.** { *; }
+-keep class com.aarush.tally.parser.** { *; }

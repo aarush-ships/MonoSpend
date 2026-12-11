@@ -35,20 +35,20 @@ jobs:
         run: gradle assembleDebug --stacktrace
 
       - name: Name APK
-        run: cp app/build/outputs/apk/debug/*.apk MonoSpend.apk
+        run: cp app/build/outputs/apk/debug/*.apk Tally.apk
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: MonoSpend-debug-apk
-          path: MonoSpend.apk
+          name: Tally-debug-apk
+          path: Tally.apk
 
       - name: Publish GitHub Release
         if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: MonoSpend v1.0.${{ github.run_number }}
-          files: MonoSpend.apk
+          name: Tally v1.0.${{ github.run_number }}
+          files: Tally.apk
           make_latest: true
           generate_release_notes: true
