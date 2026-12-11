@@ -3,10 +3,23 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- MonoSpend mark: budget ring + rupee. Source: docs/logo.svg -->
     <path
-        android:fillColor="#000000"
+        android:fillColor="#0A0A0A"
         android:pathData="M0,0h108v108h-108z" />
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M30,36 L44,36 L54,54 L64,36 L78,36 L78,72 L68,72 L68,49 L57,68 L51,68 L40,49 L40,72 L30,72 Z" />
+        android:strokeColor="#29FFFFFF"
+        android:strokeWidth="5.79"
+        android:pathData="M54.0,28.79 A25.21,25.21 0 1,1 54.0,79.21 A25.21,25.21 0 1,1 54.0,28.79" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="5.79"
+        android:strokeLineCap="round"
+        android:pathData="M54.0,28.79 A25.21,25.21 0 1,1 28.79,54.0" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4.09"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M45.14,42.08 H62.86 M45.14,48.89 H62.86 M50.59,42.08 C60.13,42.08 60.13,56.38 50.59,56.38 H46.16 L59.79,67.29" />
 </vector>

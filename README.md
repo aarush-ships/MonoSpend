@@ -5,12 +5,15 @@
 <p align="center"><strong>Track spending from your payment notifications, fully offline. Plus a RAM-only OTP vault and searchable notification history.</strong></p>
 
 <p align="center">
+  <a href="https://github.com/aarush-ships/MonoSpend/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/aarush-ships/MonoSpend?color=1D4ED8&style=flat-square&label=release"></a>
   <a href="https://github.com/aarush-ships/MonoSpend/actions/workflows/android-build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/aarush-ships/MonoSpend/android-build.yml?branch=main&color=1D4ED8&style=flat-square&label=build"></a>
   <img alt="Android" src="https://img.shields.io/badge/android-8.0%2B-1D4ED8?style=flat-square">
   <img alt="Kotlin" src="https://img.shields.io/badge/kotlin-Jetpack%20Compose-1D4ED8?style=flat-square">
   <a href="#what-it-does"><img alt="No internet permission" src="https://img.shields.io/badge/internet%20permission-none-1D4ED8?style=flat-square"></a>
   <a href="#what-it-does"><img alt="No SMS permission" src="https://img.shields.io/badge/SMS%20permission-none-1D4ED8?style=flat-square"></a>
 </p>
+
+<p align="center"><a href="https://github.com/aarush-ships/MonoSpend/releases/latest/download/MonoSpend.apk"><strong>⬇ Download the latest APK</strong></a> · <a href="https://github.com/aarush-ships/MonoSpend/releases">All releases</a></p>
 
 <p align="center"><a href="#interface">Screenshots</a> · <a href="#what-it-does">Features</a> · <a href="#architecture">Architecture</a> · <a href="#building-and-testing">Build</a></p>
 
@@ -90,7 +93,7 @@ gradle testDebugUnitTest
 gradle assembleDebug
 ```
 
-Pushing to `main` automatically runs unit tests (`NotificationParserEngineTest`, `EncryptedBackupCodecTest`) and uploads `MonoSpend-debug-apk` via [`.github/workflows/android-build.yml`](.github/workflows/android-build.yml).
+Pushing to `main` automatically runs unit tests (`NotificationParserEngineTest`, `EncryptedBackupCodecTest`), builds the APK, and publishes it as `MonoSpend.apk` under [**Releases**](https://github.com/aarush-ships/MonoSpend/releases/latest) via [`.github/workflows/android-build.yml`](.github/workflows/android-build.yml).
 
 ---
 
