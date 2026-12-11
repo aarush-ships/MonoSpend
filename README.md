@@ -1,12 +1,12 @@
-<p align="center"><img src="docs/logo.svg" width="112" height="112" alt="Tally logo"></p>
+<p align="center"><img src="docs/logo.svg" width="112" height="112" alt="LocalTally logo"></p>
 
-<h1 align="center">Tally</h1>
+<h1 align="center">LocalTally</h1>
 
 <p align="center"><strong>Track spending in any currency from your payment notifications, fully offline. Plus a RAM-only OTP vault and searchable notification history.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/aarush-ships/Tally/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/aarush-ships/Tally?color=1D4ED8&style=flat-square&label=release"></a>
-  <a href="https://github.com/aarush-ships/Tally/actions/workflows/android-build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/aarush-ships/Tally/android-build.yml?branch=main&color=1D4ED8&style=flat-square&label=build"></a>
+  <a href="https://github.com/aarush-ships/LocalTally/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/aarush-ships/LocalTally?color=1D4ED8&style=flat-square&label=release"></a>
+  <a href="https://github.com/aarush-ships/LocalTally/actions/workflows/android-build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/aarush-ships/LocalTally/android-build.yml?branch=main&color=1D4ED8&style=flat-square&label=build"></a>
   <img alt="Android" src="https://img.shields.io/badge/android-8.0%2B-1D4ED8?style=flat-square">
   <img alt="Kotlin" src="https://img.shields.io/badge/kotlin-Jetpack%20Compose-1D4ED8?style=flat-square">
   <a href="#what-it-does"><img alt="No internet permission" src="https://img.shields.io/badge/internet%20permission-none-1D4ED8?style=flat-square"></a>
@@ -14,7 +14,7 @@
   <a href="#what-it-does"><img alt="No SMS permission" src="https://img.shields.io/badge/SMS%20permission-none-1D4ED8?style=flat-square"></a>
 </p>
 
-<p align="center"><a href="https://github.com/aarush-ships/Tally/releases/latest/download/Tally.apk"><strong>⬇ Download the latest APK</strong></a> · <a href="https://github.com/aarush-ships/Tally/releases">All releases</a></p>
+<p align="center"><a href="https://github.com/aarush-ships/LocalTally/releases/latest/download/LocalTally.apk"><strong>⬇ Download the latest APK</strong></a> · <a href="https://github.com/aarush-ships/LocalTally/releases">All releases</a></p>
 
 <p align="center"><a href="#interface">Screenshots</a> · <a href="#what-it-does">Features</a> · <a href="#architecture">Architecture</a> · <a href="#building-and-testing">Build</a></p>
 
@@ -22,7 +22,7 @@
 
 A 100% offline Android spend tracker, RAM-only OTP vault, and searchable notification archive built in Kotlin, Jetpack Compose, and Room.
 
-Tally has **no `INTERNET` permission** and **no `READ_SMS` permission**. Every notification is parsed locally on your phone, duplicate bank and UPI alerts merge automatically, and encrypted backups stay strictly on your device.
+LocalTally has **no `INTERNET` permission** and **no `READ_SMS` permission**. Every notification is parsed locally on your phone, duplicate bank and UPI alerts merge automatically, and encrypted backups stay strictly on your device.
 
 ## Interface
 
@@ -38,22 +38,22 @@ Tally has **no `INTERNET` permission** and **no `READ_SMS` permission**. Every n
 - **Any currency:** Pick your main currency in Settings (40 supported, defaulting to your phone's region). The parser reads symbols and codes such as `$`, `€`, `£`, `¥`, `₹`, `R$`, `kr`, `zł`, `USD` or `EUR`, both before and after the amount, and understands decimal commas (`9,99 €`, `1.234,56`). Shared symbols like `$` or `kr` follow your main currency.
 - **RAM-only OTP vault:** Holds incoming OTPs strictly in volatile memory with a live radial countdown, copies via `ClipDescription.EXTRA_IS_SENSITIVE = true`, and scrubs the clipboard on expiry. OTPs are never written to SQLite or backups.
 - **FTS4 notification history and promo mute:** Indexes non-sensitive notifications in Room FTS4 for instant full-text search and auto-dismisses muted promotional alerts via `cancelNotification()`.
-- **Encrypted local backups:** Exports and restores portable `.tally` archives encrypted on-device with PBKDF2-HMAC-SHA256 (210,000 iterations) and AES-256-GCM via Android's Storage Access Framework, plus plain CSV export.
+- **Encrypted local backups:** Exports and restores portable `.localtally` archives encrypted on-device with PBKDF2-HMAC-SHA256 (210,000 iterations) and AES-256-GCM via Android's Storage Access Framework, plus plain CSV export.
 
 ## Android 15+ OTP transparency
 
-Starting in Android 15 (API 35), the operating system redacts OTP notifications for third-party `NotificationListenerService` apps (`RECEIVE_SENSITIVE_NOTIFICATIONS` is restricted to system and companion roles). Tally detects OS redaction at runtime, surfaces an explicit status card in **Vault**, and relies on unredacted UPI and bank debit notifications so spend tracking continues working normally on Android 15 and 16.
+Starting in Android 15 (API 35), the operating system redacts OTP notifications for third-party `NotificationListenerService` apps (`RECEIVE_SENSITIVE_NOTIFICATIONS` is restricted to system and companion roles). LocalTally detects OS redaction at runtime, surfaces an explicit status card in **Vault**, and relies on unredacted UPI and bank debit notifications so spend tracking continues working normally on Android 15 and 16.
 
 For personal power-user devices only, OTP visibility can be granted over ADB:
 
 ```bash
-adb shell cmd appops set --user 0 com.aarush.tally RECEIVE_SENSITIVE_NOTIFICATIONS allow
+adb shell cmd appops set --user 0 com.aarush.localtally RECEIVE_SENSITIVE_NOTIFICATIONS allow
 ```
 
 ## Architecture
 
 ```text
-app/src/main/java/com/aarush/tally/
+app/src/main/java/com/aarush/localtally/
 ├── parser/
 │   ├── ParseModels.kt                  # Mutually exclusive kinds, payment modes, confidence bands
 │   ├── TraiHeaderGate.kt               # TRAI DLT (-S/-T vs -P) & trusted payment package gate
@@ -96,7 +96,7 @@ gradle testDebugUnitTest
 gradle assembleDebug
 ```
 
-Pushing to `main` automatically runs unit tests (`NotificationParserEngineTest`, `EncryptedBackupCodecTest`), builds the APK, and publishes it as `Tally.apk` under [**Releases**](https://github.com/aarush-ships/Tally/releases/latest) via [`.github/workflows/android-build.yml`](.github/workflows/android-build.yml).
+Pushing to `main` automatically runs unit tests (`NotificationParserEngineTest`, `EncryptedBackupCodecTest`), builds the APK, and publishes it as `LocalTally.apk` under [**Releases**](https://github.com/aarush-ships/LocalTally/releases/latest) via [`.github/workflows/android-build.yml`](.github/workflows/android-build.yml).
 
 ## License
 
@@ -104,7 +104,7 @@ Released under the [MIT License](LICENSE).
 
 ---
 
-Built by **Aarush Gupta** (`com.aarush.tally`).
+Built by **Aarush Gupta** (`com.aarush.localtally`).
 
 <!-- more-from-aarush-ships -->
 

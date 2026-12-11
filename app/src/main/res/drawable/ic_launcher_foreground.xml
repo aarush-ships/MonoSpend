@@ -3,7 +3,7 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Tally mark (budget ring + tally marks). Source: docs/logo.svg -->
+    <!-- LocalTally logo (budget ring + tally marks). Source: docs/logo.svg -->
     <path
         android:strokeColor="#29FFFFFF"
         android:strokeWidth="5.79"

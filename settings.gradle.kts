@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Tally"
+rootProject.name = "LocalTally"
 include(":app")

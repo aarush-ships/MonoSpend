@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Tally</string>
-    <string name="notification_listener_label">Tally Payment &amp; Alert Listener</string>
-    <string name="widget_label">Tally Burn Rate</string>
+    <string name="app_name">LocalTally</string>
+    <string name="notification_listener_label">LocalTally Payment &amp; Alert Listener</string>
+    <string name="widget_label">LocalTally Burn Rate</string>
 </resources>

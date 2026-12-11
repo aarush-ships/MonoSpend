@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.aarush.tally"
+    namespace = "com.aarush.localtally"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.aarush.tally"
+        applicationId = "com.aarush.localtally"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

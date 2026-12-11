@@ -1,2 +1,2 @@
--keep class com.aarush.tally.data.** { *; }
--keep class com.aarush.tally.parser.** { *; }
+-keep class com.aarush.localtally.data.** { *; }
+-keep class com.aarush.localtally.parser.** { *; }
