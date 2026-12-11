@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aarush.monospend.ui.MonoSpendViewModel
+import com.aarush.monospend.ui.components.MonoSpendBrandBar
 import com.aarush.monospend.ui.screens.AlertsScreen
 import com.aarush.monospend.ui.screens.LedgerScreen
 import com.aarush.monospend.ui.screens.ProminentDisclosureDialog
@@ -103,6 +104,8 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Leave the branded launch screen theme once the app is ready to draw.
+        setTheme(R.style.Theme_MonoSpend)
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
@@ -202,6 +205,7 @@ private fun MonoSpendRoot(
 
     Scaffold(
         containerColor = mono.canvas,
+        topBar = { MonoSpendBrandBar() },
         bottomBar = {
             NavigationBar(
                 containerColor = mono.card,

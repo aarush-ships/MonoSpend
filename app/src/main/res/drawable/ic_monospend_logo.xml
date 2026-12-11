@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="512dp"
+    android:height="512dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <!-- Full MonoSpend logo, mirrors docs/logo.svg -->
+    <path
+        android:fillColor="#0A0A0A"
+        android:pathData="M114,0 H398 A114,114 0 0,1 512,114 V398 A114,114 0 0,1 398,512 H114 A114,114 0 0,1 0,398 V114 A114,114 0 0,1 114,0 Z" />
+    <path
+        android:strokeColor="#29FFFFFF"
+        android:strokeWidth="34"
+        android:pathData="M256,108 A148,148 0 1,1 256,404 A148,148 0 1,1 256,108" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="34"
+        android:strokeLineCap="round"
+        android:pathData="M256,108 A148,148 0 1,1 108,256" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="24"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M204,186 H308 M204,226 H308 M236,186 C292,186 292,270 236,270 H210 L290,334" />
+</vector>

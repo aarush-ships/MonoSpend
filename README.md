@@ -10,6 +10,7 @@
   <img alt="Android" src="https://img.shields.io/badge/android-8.0%2B-1D4ED8?style=flat-square">
   <img alt="Kotlin" src="https://img.shields.io/badge/kotlin-Jetpack%20Compose-1D4ED8?style=flat-square">
   <a href="#what-it-does"><img alt="No internet permission" src="https://img.shields.io/badge/internet%20permission-none-1D4ED8?style=flat-square"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-1D4ED8?style=flat-square"></a>
   <a href="#what-it-does"><img alt="No SMS permission" src="https://img.shields.io/badge/SMS%20permission-none-1D4ED8?style=flat-square"></a>
 </p>
 
@@ -94,6 +95,10 @@ gradle assembleDebug
 ```
 
 Pushing to `main` automatically runs unit tests (`NotificationParserEngineTest`, `EncryptedBackupCodecTest`), builds the APK, and publishes it as `MonoSpend.apk` under [**Releases**](https://github.com/aarush-ships/MonoSpend/releases/latest) via [`.github/workflows/android-build.yml`](.github/workflows/android-build.yml).
+
+## License
+
+Released under the [MIT License](LICENSE).
 
 ---
 
